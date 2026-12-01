@@ -19,6 +19,9 @@ For API contracts clearly write only API requests and responses JSON. Do not wri
 
 ## Coding Guidelines
 
+### ToDo markdowns
+Mantain a todo markdown document in the root of the project. Better to not have different different todos for different services in the project, just keep one big running todo markdown. After completing tasks move to an archive todo md document to keep things clean. Keep the todo concise and readable.
+
 ### Change size
 - By default, split work larger than ~200 changed lines into subtasks.
   List the subtasks with estimates before you write code.
