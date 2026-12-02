@@ -2,5 +2,6 @@
 GoogleChrome/modern-web-guidance modern-web-guidance
 mattpocock/skills grill-me teach grill-with-docs codebase-design code-review
 pbakaus/impeccable impeccable
+petrkindlmann/qa-skills agentic-browser-testing ai-system-testing api-testing bug-reproduction qa-project-context release-readiness security-testing unit-testing
 vercel-labs/skills find-skills
 woosal1337/blog asd-ste100
