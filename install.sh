@@ -258,6 +258,10 @@ cp "$SCRIPT_DIR/.zshrc" "$HOME/.zshrc"
 log "Linking nvim.zsh..."
 link "$SCRIPT_DIR/zsh/nvim.zsh" "$HOME/.config/zsh/nvim.zsh"
 
+# Neovim (LazyVim) config is a symlink too; plugins install on first nvim start
+log "Linking Neovim config..."
+link "$SCRIPT_DIR/nvim" "$HOME/.config/nvim"
+
 # ── LLM agents: CLAUDE.md + skills ────────────────────────────────────────────
 # Everything lands in ~/.agents. Each agent found gets symlinks into it.
 

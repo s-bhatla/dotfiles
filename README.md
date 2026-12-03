@@ -84,6 +84,7 @@ After you change a config file on a machine, run `dotsync`. It copies these file
 |---|---|
 | `~/.zshrc` | `.zshrc` |
 | `~/.config/zsh/nvim.zsh` | `zsh/nvim.zsh` (symlink, so edits land in the repo) |
+| `~/.config/nvim` | `nvim/` (symlink, so edits land in the repo) |
 | `~/.claude/CLAUDE.md` | `llm/CLAUDE.md` |
 | VS Code `settings.json` | `vscode/settings.json` |
 | `code --list-extensions` | `vscode/extensions.txt` |
@@ -148,6 +149,7 @@ To add a public skill, add its source and name to `llm/skills.txt`.
 dotfiles/
 ├── .zshrc       # zsh config — copied to ~/.zshrc
 ├── llm/         # CLAUDE.md, skills.txt, local skills
+├── nvim/        # Neovim (LazyVim) config — linked to ~/.config/nvim
 ├── vscode/      # settings.json, extensions.txt
 ├── zsh/         # nvim.zsh: nvim aliases + todo — linked to ~/.config/zsh/
 ├── install.sh   # bootstrap script
