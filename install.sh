@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # install.sh — bootstrap a developer machine on macOS or Linux
 # Tools: zsh, oh-my-zsh, eza, bat, fzf, fzf-tab, fd, zoxide, ripgrep,
-#        tmux, jq, direnv, gh, git-delta, go, python3, rust, uv, nvm,
+#        neovim, tmux, jq, direnv, gh, git-delta, go, python3, rust, uv, nvm,
 #        docker (orbstack on mac / docker-ce on linux), vscode, nerd font
 set -euo pipefail
 
@@ -13,6 +13,17 @@ NC='\033[0m'
 log()  { echo -e "${GREEN}[dotfiles]${NC} $1"; }
 warn() { echo -e "${YELLOW}[dotfiles]${NC} $1"; }
 err()  { echo -e "${RED}[dotfiles]${NC} $1" >&2; exit 1; }
+
+# Symlink $2 -> $1. A real file or dir at $2 moves to ~/.agents/backup first.
+link() {
+  if [ -e "$2" ] && [ ! -L "$2" ]; then
+    mkdir -p "$HOME/.agents/backup"
+    warn "Moving existing $2 to ~/.agents/backup"
+    mv "$2" "$HOME/.agents/backup/$(basename "$2").$(date +%s)"
+  fi
+  mkdir -p "$(dirname "$2")"
+  ln -sfn "$1" "$2"
+}
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OS="$(uname -s)"
@@ -33,7 +44,7 @@ install_mac() {
   fi
 
   log "Installing packages via Homebrew..."
-  brew install git zsh zoxide eza bat fzf fd ripgrep tmux jq direnv gh git-delta go python3
+  brew install git zsh zoxide eza bat fzf fd ripgrep neovim tmux jq direnv gh git-delta go python3
 
   log "Installing apps..."
   brew install --cask visual-studio-code orbstack font-jetbrains-mono-nerd-font
@@ -47,7 +58,7 @@ install_linux() {
   log "Updating apt and installing base packages..."
   sudo apt-get update -y
   sudo apt-get install -y git zsh curl wget build-essential unzip ripgrep \
-    tmux jq direnv python3 python3-pip python3-venv python3-dev
+    neovim tmux jq direnv python3 python3-pip python3-venv python3-dev
 
   # bat (binary is called batcat on Ubuntu/Debian)
   if ! command -v bat &>/dev/null && ! command -v batcat &>/dev/null; then
@@ -243,19 +254,12 @@ fi
 log "Installing .zshrc..."
 cp "$SCRIPT_DIR/.zshrc" "$HOME/.zshrc"
 
+# nvim.zsh is a symlink, so edits to the live file land in the repo
+log "Linking nvim.zsh..."
+link "$SCRIPT_DIR/zsh/nvim.zsh" "$HOME/.config/zsh/nvim.zsh"
+
 # ── LLM agents: CLAUDE.md + skills ────────────────────────────────────────────
 # Everything lands in ~/.agents. Each agent found gets symlinks into it.
-
-# Symlink $2 -> $1. A real file or dir at $2 moves to ~/.agents/backup first.
-link() {
-  if [ -e "$2" ] && [ ! -L "$2" ]; then
-    mkdir -p "$HOME/.agents/backup"
-    warn "Moving existing $2 to ~/.agents/backup"
-    mv "$2" "$HOME/.agents/backup/$(basename "$2").$(date +%s)"
-  fi
-  mkdir -p "$(dirname "$2")"
-  ln -sfn "$1" "$2"
-}
 
 # ponytail: codex is a "universal" agent, so the skills CLI writes only to
 # ~/.agents/skills for it. Cursor and Gemini CLI read that dir too.

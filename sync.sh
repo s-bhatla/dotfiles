@@ -16,6 +16,7 @@ else
 fi
 
 grab "$HOME/.zshrc"                 "$REPO/.zshrc"
+grab "$HOME/.config/zsh/nvim.zsh"   "$REPO/zsh/nvim.zsh"
 grab "$HOME/.claude/CLAUDE.md"      "$REPO/llm/CLAUDE.md"
 grab "$VSCODE_USER/settings.json"   "$REPO/vscode/settings.json"
 

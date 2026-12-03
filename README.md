@@ -17,6 +17,7 @@ Full developer machine bootstrap for macOS and Linux (Debian/Ubuntu). One script
 | [fd](https://github.com/sharkdp/fd) | Fast `find` replacement |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | Fast `grep` replacement |
 | [tmux](https://github.com/tmux/tmux) | Terminal multiplexer — persistent sessions, pane splitting |
+| [Neovim](https://neovim.io) | Terminal editor — `v`/`vi`/`vim` aliases, todo list |
 | [jq](https://jqlang.github.io/jq/) | JSON processor for the command line |
 | [JetBrainsMono Nerd Font](https://www.nerdfonts.com/) | Font with icons for eza and terminal tools |
 
@@ -56,6 +57,12 @@ Full developer machine bootstrap for macOS and Linux (Debian/Ubuntu). One script
 - `gpush "message"` → `git add . && git commit -m && git push`
 - `gbranch <name> "message"` → create branch, commit, push to origin
 - `dotsync ["message"]` → copy live config into this repo, commit, push
+- `v` / `vi` / `vim` → `nvim`
+- `vf [query]` → fuzzy-pick files with fd + fzf, open them in nvim
+- `vg <pattern>` → open every ripgrep match in the nvim quickfix list
+- `td` → open `~/todo.md` in nvim (set `TODO_FILE` to use another file)
+- `td add <text>` → add `- [ ] <text>`
+- `td ls` → list open items, numbered
 
 ## Install on a fresh machine
 
@@ -76,6 +83,7 @@ After you change a config file on a machine, run `dotsync`. It copies these file
 | On the machine | In the repo |
 |---|---|
 | `~/.zshrc` | `.zshrc` |
+| `~/.config/zsh/nvim.zsh` | `zsh/nvim.zsh` (symlink, so edits land in the repo) |
 | `~/.claude/CLAUDE.md` | `llm/CLAUDE.md` |
 | VS Code `settings.json` | `vscode/settings.json` |
 | `code --list-extensions` | `vscode/extensions.txt` |
@@ -141,6 +149,7 @@ dotfiles/
 ├── .zshrc       # zsh config — copied to ~/.zshrc
 ├── llm/         # CLAUDE.md, skills.txt, local skills
 ├── vscode/      # settings.json, extensions.txt
+├── zsh/         # nvim.zsh: nvim aliases + todo — linked to ~/.config/zsh/
 ├── install.sh   # bootstrap script
 └── sync.sh      # dotsync: push live config back to the repo
 ```

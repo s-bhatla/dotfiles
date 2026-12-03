@@ -112,6 +112,10 @@ if command -v fdfind &>/dev/null && ! command -v fd &>/dev/null; then
 fi
 
 
+##### NEOVIM + TODO (after aliases, so vf picks up the fd alias) #####
+[ -f "$HOME/.config/zsh/nvim.zsh" ] && source "$HOME/.config/zsh/nvim.zsh"
+
+
 ##### OPTIONAL QUALITY OF LIFE #####
 
 # Faster completion
