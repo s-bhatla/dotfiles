@@ -143,6 +143,30 @@ To add a public skill, add its source and name to `llm/skills.txt`.
 [agent-diff](https://github.com/s-bhatla/agent-diff) opens an inline VS Code diff after each Claude Code or omp run.
 `install.sh` clones it and runs its installer. That installer adds `~/.local/bin/agent-diff`, the VS Code extension, the Neovim mappings for vscode-neovim, the omp extension and the Claude Code hooks. It skips each tool that it does not find. `install.sh` installs omp and the VS Code extensions first, so the omp extension and the Neovim mappings always install.
 
+## Windows
+
+On Windows, `windows/install.ps1` installs two things: the `zproj` function for PowerShell and agent-diff. It does not install the other tools.
+
+```powershell
+git clone -b windows https://github.com/s-bhatla/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+.\windows\install.ps1
+```
+
+Then open a new PowerShell and reload your VS Code windows. Before you run it, install Git, Node.js, VS Code and zoxide (`winget install ajeetdsouza.zoxide`).
+
+- `zproj <foldername>` opens the zoxide match for the folder in a new VS Code window. `$PROFILE` dot-sources `windows/profile.ps1`, so edits to that file land in the repo. If you move the repo, run `install.ps1` again.
+- agent-diff installs the same parts as on macOS and Linux. These parts are different on Windows:
+
+| Part | Windows version |
+|---|---|
+| `bin/agent-diff` (sh) | `windows/agent-diff/agent-diff.mjs` (Node), copied to `~\.local\bin\agent-diff.mjs`. Git's `sh` is not on the Windows `PATH`, and a CRLF checkout breaks the sh script. |
+| `omp/agent-diff.ts` | `windows/agent-diff/agent-diff.ts`, copied to `~\.omp\agent\extensions\`. It runs `node agent-diff.mjs`. |
+| Claude Code hooks | `node "<home>/.local/bin/agent-diff.mjs" snapshot` / `done` |
+| Neovim mappings | `%LOCALAPPDATA%\nvim-data\site\plugin\agent-diff.lua` |
+
+The installer gets the VS Code extension and the Neovim mappings from the agent-diff repo.
+
 ## Repo structure
 
 ```
@@ -152,6 +176,7 @@ dotfiles/
 ├── nvim/        # Neovim (LazyVim) config — linked to ~/.config/nvim
 ├── vscode/      # settings.json, extensions.txt
 ├── zsh/         # nvim.zsh: nvim aliases + todo — linked to ~/.config/zsh/
+├── windows/     # Windows: install.ps1, profile.ps1 (zproj), agent-diff ports
 ├── install.sh   # bootstrap script
 └── sync.sh      # dotsync: push live config back to the repo
 ```
