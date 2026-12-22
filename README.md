@@ -62,7 +62,7 @@ Full developer machine bootstrap for macOS and Linux (Debian/Ubuntu). One script
 - `vg <pattern>` → open every ripgrep match in the nvim quickfix list
 - `td` → open `~/todo.md` in nvim (set `TODO_FILE` to use another file)
 - `td add <text>` → add `- [ ] <text>`
-- `td list` (or `td ls`) → list open items, numbered
+- `td list` (or `td ls`) → list open items (`- [ ] text` or plain `- text`), numbered
 
 ## Install on a fresh machine
 

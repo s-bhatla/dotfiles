@@ -32,7 +32,10 @@ td() {
       print -r -- "- [ ] $*" >> "$TODO_FILE" ;;
     (list|ls|l)
       [[ -f $TODO_FILE ]] || return 0
-      awk '/^[[:space:]]*- \[ \] /{ sub(/^[[:space:]]*- \[ \] /, ""); printf "%3d  %s\n", ++n, $0 }' "$TODO_FILE" ;;
+      # Open items: "- [ ] text" or a plain "- text"; "- [x]" is done
+      awk '/^[[:space:]]*- / && !/^[[:space:]]*- \[[xX]\]/ {
+        sub(/^[[:space:]]*- (\[ \] )?/, ""); printf "%3d  %s\n", ++n, $0
+      }' "$TODO_FILE" ;;
     (*)
       cat >&2 <<'EOF'
 usage: td              open ~/todo.md in nvim
