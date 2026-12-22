@@ -30,18 +30,18 @@ td() {
     (add|a)
       (( $# )) || { echo "usage: td add <text>" >&2; return 1; }
       print -r -- "- [ ] $*" >> "$TODO_FILE" ;;
-    (ls|l)
+    (list|ls|l)
       [[ -f $TODO_FILE ]] || return 0
       awk '/^[[:space:]]*- \[ \] /{ sub(/^[[:space:]]*- \[ \] /, ""); printf "%3d  %s\n", ++n, $0 }' "$TODO_FILE" ;;
     (*)
       cat >&2 <<'EOF'
 usage: td              open ~/todo.md in nvim
        td add <text>   add an open item
-       td ls           list open items, numbered
+       td list         list open items, numbered (also: ls, l)
 EOF
       [[ $cmd == (help|-h|--help) ]] ;;
   esac
 }
 
-_td() { (( CURRENT == 2 )) && compadd add ls help; }
+_td() { (( CURRENT == 2 )) && compadd add list ls help; }
 (( $+functions[compdef] )) && compdef _td td
